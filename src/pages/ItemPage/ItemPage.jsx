@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { getHelicopterById } from '../../api/helicoptersApi';
 import Spinner from '../../components/Spinner/Spinner';
 import { useHelicopters } from '../../context/HelicoptersContext';
+import { addToCart, removeFromCart } from '../../redux/actions';
+import { selectCartItemById } from '../../redux/selectors';
 import PrimaryButton from '../../components/ui/PrimaryButton/PrimaryButton';
 import SecondaryButton from '../../components/ui/SecondaryButton/SecondaryButton';
 import './ItemPage.css';
@@ -10,6 +13,7 @@ import './ItemPage.css';
 const ItemPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const { removeHelicopter } = useHelicopters();
 
   const [helicopter, setHelicopter] = useState(null);
@@ -19,6 +23,23 @@ const ItemPage = () => {
   const [actionError, setActionError] = useState('');
   const [isRemoving, setIsRemoving] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [addedNotice, setAddedNotice] = useState(false);
+
+  const cartItem = useSelector(selectCartItemById(helicopter ? helicopter.id : id));
+
+  useEffect(() => {
+    setQuantity(1);
+    setAddedNotice(false);
+  }, [id]);
+
+  useEffect(() => {
+    if (!addedNotice) {
+      return undefined;
+    }
+    const timer = setTimeout(() => setAddedNotice(false), 3000);
+    return () => clearTimeout(timer);
+  }, [addedNotice]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -51,11 +72,28 @@ const ItemPage = () => {
     return () => controller.abort();
   }, [id, reloadKey]);
 
+  const handleDecreaseQty = () => {
+    setQuantity((prev) => Math.max(1, prev - 1));
+  };
+
+  const handleIncreaseQty = () => {
+    setQuantity((prev) => Math.min(99, prev + 1));
+  };
+
+  const handleAddToCart = () => {
+    if (!helicopter) {
+      return;
+    }
+    dispatch(addToCart(helicopter, quantity));
+    setAddedNotice(true);
+  };
+
   const handleRemove = async () => {
     setIsRemoving(true);
     setActionError('');
     try {
       await removeHelicopter(helicopter.id);
+      dispatch(removeFromCart(helicopter.id));
       navigate('/catalog');
     } catch (err) {
       setActionError('Не вдалося видалити вертоліт. Спробуйте ще раз.');
@@ -133,6 +171,49 @@ const ItemPage = () => {
             <strong>Пасажири:</strong> {helicopter.passengers} місць
           </p>
           <div className="card__updated">Last updated 3 mins ago</div>
+
+          <div className="item-cart-box">
+            <div className="item-cart-controls">
+              <div className="qty-stepper" aria-label="Кількість для додавання в кошик">
+                <button
+                  type="button"
+                  className="qty-stepper__btn"
+                  onClick={handleDecreaseQty}
+                  disabled={quantity <= 1}
+                  aria-label="Зменшити кількість"
+                >
+                  −
+                </button>
+                <span className="qty-stepper__value">{quantity}</span>
+                <button
+                  type="button"
+                  className="qty-stepper__btn"
+                  onClick={handleIncreaseQty}
+                  disabled={quantity >= 99}
+                  aria-label="Збільшити кількість"
+                >
+                  +
+                </button>
+              </div>
+
+              <PrimaryButton className="btn-add-to-cart" onClick={handleAddToCart}>
+                Add to cart
+              </PrimaryButton>
+            </div>
+
+            {(addedNotice || cartItem) && (
+              <div className="item-cart-status">
+                <span>
+                  {addedNotice ? 'Додано до кошика! ' : ''}
+                  {cartItem ? `У кошику: ${cartItem.quantity} шт.` : ''}
+                </span>
+                <Link to="/cart" className="item-cart-link">
+                  Перейти до кошика →
+                </Link>
+              </div>
+            )}
+          </div>
+
           {actionError && <div className="item-error-alert">{actionError}</div>}
           <div className="card__actions item-actions">
             <Link to={`/edit/${helicopter.id}`} className="card__link">

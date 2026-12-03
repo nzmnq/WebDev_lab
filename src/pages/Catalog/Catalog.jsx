@@ -5,11 +5,9 @@ import PrimaryButton from '../../components/ui/PrimaryButton/PrimaryButton';
 import SecondaryButton from '../../components/ui/SecondaryButton/SecondaryButton';
 import Select from '../../components/ui/Select/Select';
 import { getHelicopters } from '../../api/helicoptersApi';
-import { useHelicopters } from '../../context/HelicoptersContext';
 import './Catalog.css';
 
 const Catalog = () => {
-  const { removeHelicopter } = useHelicopters();
   const [catalogItems, setCatalogItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
@@ -57,15 +55,6 @@ const Catalog = () => {
     loadCatalog();
     return () => controller.abort();
   }, [category, capacity, reloadKey]);
-
-  const handleRemoveHelicopter = async (id) => {
-    try {
-      await removeHelicopter(id);
-      setCatalogItems((prev) => prev.filter((item) => item.id !== Number(id)));
-    } catch (err) {
-      setError('Не вдалося видалити вертоліт.');
-    }
-  };
 
   const filteredHelicopters = catalogItems.filter((item) => {
     if (search.trim() !== '') {
@@ -154,7 +143,7 @@ const Catalog = () => {
                 <HelicopterCard
                   key={item.id}
                   helicopter={item}
-                  onRemove={handleRemoveHelicopter}
+                  showRemove={false}
                 />
               ))
             )}

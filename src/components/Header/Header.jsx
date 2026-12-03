@@ -1,8 +1,12 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { selectCartTotalCount } from '../../redux/selectors';
 import './Header.css';
 
 const Header = () => {
+  const cartCount = useSelector(selectCartTotalCount);
+
   return (
     <header className="header">
       <div className="header__left">
@@ -30,6 +34,17 @@ const Header = () => {
           className={({ isActive }) => `header__nav-item ${isActive ? 'active' : ''}`}
         >
           Create Helicopter
+        </NavLink>
+        <NavLink
+          to="/cart"
+          className={({ isActive }) => `header__nav-item ${isActive ? 'active' : ''}`}
+        >
+          <span>Cart</span>
+          {cartCount > 0 && (
+            <span className="header__cart-badge" aria-label={`У кошику ${cartCount}`}>
+              {cartCount}
+            </span>
+          )}
         </NavLink>
       </nav>
 

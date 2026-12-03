@@ -7,6 +7,7 @@ import Catalog from './pages/Catalog/Catalog';
 import ItemPage from './pages/ItemPage/ItemPage';
 import CreateHelicopter from './pages/CreateHelicopter/CreateHelicopter';
 import EditHelicopter from './pages/EditHelicopter/EditHelicopter';
+import Cart from './pages/Cart/Cart';
 import { HelicoptersProvider } from './context/HelicoptersContext';
 import './App.css';
 
@@ -23,6 +24,7 @@ function App() {
               <Route path="/create" element={<CreateHelicopter />} />
               <Route path="/edit/:id" element={<EditHelicopter />} />
               <Route path="/item/:id" element={<ItemPage />} />
+              <Route path="/cart" element={<Cart />} />
             </Routes>
           </main>
           <Footer />
