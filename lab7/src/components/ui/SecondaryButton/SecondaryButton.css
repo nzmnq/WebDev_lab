@@ -1,0 +1,11 @@
+.secondary-btn {
+  height: 34px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #d9534f;
+  background-color: #ffffff;
+  border: 1px solid #e57373;
+  border-radius: 4px;
+  cursor: pointer;
+}
