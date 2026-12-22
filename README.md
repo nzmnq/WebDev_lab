@@ -62,4 +62,4 @@ Lab 10 also has unit tests for the cart: `CI=true npm test`.
 
 ## History
 
-Each lab was developed in its own branch (`lab1` to `lab10`) and then imported here with its commits. To see the original history of a lab, run `git log lab10`.
+Each lab was developed in its own branch (`lab1` to `lab10`) and then imported here with its commits. To see the original history of a lab, run `git log origin/lab10`.
