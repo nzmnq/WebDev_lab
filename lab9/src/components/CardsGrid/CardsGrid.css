@@ -1,0 +1,18 @@
+.content {
+  flex: 1;
+  padding: 24px 32px;
+  background-color: #ffffff;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cards-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #777777;
+}

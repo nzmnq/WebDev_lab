@@ -1,0 +1,13 @@
+.footer {
+  border-top: 1px solid #b5b5b5;
+  background-color: #ffffff;
+  padding: 16px;
+}
+
+.footer__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #666666;
+}
