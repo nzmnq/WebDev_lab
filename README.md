@@ -1,81 +1,65 @@
-# Web Development Laboratory Works
+# Web development laboratory works
 
-## Overview
-This repository contains laboratory assignments for the Web Development course. The project progressively evolves from static web markup to an adaptive landing page, followed by a full-fledged client-side CRUD application with asynchronous REST API backend integration.
+Ten laboratory works for the Web Development course. Each one is in its own folder with its own README. Labs 1 and 2 are a landing page; labs 3 to 10 build a helicopter catalog, first in plain JavaScript and then in React.
 
-## Variant Specification
-- Variant: 8
-- Entity: Helicopter
-- Attributes:
-  - Name (string)
-  - Description (string)
-  - Max Speed in km/h (number)
-  - Passenger Capacity (number)
+## Variant
 
-## Laboratory Works Overview
+Variant 8, entity: helicopter. Labs 3 to 10 use these attributes: name, description, max speed (km/h) and passenger capacity. Later labs add a category and an image.
 
-### Laboratory Work 1: Static Landing Page Markup and Styling (branch: lab1)
-- Implementation of a static multi-section landing page based on a design template.
-- Semantic HTML5 structure (header, hero, stories, reviews, footer).
-- Modular CSS architecture with CSS variables and Flexbox layout.
+## Labs
 
-### Laboratory Work 2: Responsive Web Design and CSS Animations (branch: lab2)
-- Adaptive layout using CSS Media Queries supporting resolutions from 320px (iPhone 5s) up to 4K displays.
-- Interactive mobile navigation (burger menu) with smooth toggle transitions.
-- Keyframe animations and interactive hover effects.
+| Folder | Topic | Stack |
+| --- | --- | --- |
+| [lab1](lab1) | Static landing page | HTML, CSS |
+| [lab2](lab2) | Responsive layout, burger menu, CSS animations | HTML, CSS, JavaScript |
+| [lab3](lab3) | Catalog view page: search, sorting, total capacity | JavaScript |
+| [lab4](lab4) | Create and edit pages with form validation | JavaScript |
+| [lab5](lab5) | REST API with data stored in `data.json` | JavaScript, Express |
+| [lab6](lab6) | Home page in React | React |
+| [lab7](lab7) | Catalog page and routing | React, React Router |
+| [lab8](lab8) | Item page, create page, catalog filters, shared state in Context | React, React Router |
+| [lab9](lab9) | React app connected to the REST API | React, axios, Express |
+| [lab10](lab10) | Shopping cart page | React, Redux, axios, Express |
 
-### Laboratory Work 3: CRUD JavaScript Application - View Page (branch: lab3)
-- Dynamic helicopter card rendering using `Array.prototype.map`.
-- Real-time search and filtering by text query using `Array.prototype.filter`.
-- Speed-based sorting toggle using `Array.prototype.sort`.
-- Total passenger capacity calculation using `Array.prototype.reduce`.
-- Architecture separation between DOM operations (`dom.js`) and state management (`main.js`).
+## Running a lab
 
-### Laboratory Work 4: CRUD JavaScript Application - Create and Edit Pages (branch: lab4)
-- Dedicated helicopter creation (`create.html`) and editing (`edit.html`) pages.
-- Dual-layer form validation combining HTML5 attributes and custom JavaScript logic.
-- Custom styled modal dialog for displaying validation error feedback.
-- Prefilling edit form fields via URL query parameters using `URLSearchParams`.
+The labs are independent, so install dependencies inside the folder of the lab you want to run.
 
-### Laboratory Work 5: CRUD JavaScript Application - Backend REST API (branch: lab5)
-- REST API server (`server.py`) handling standard HTTP methods (`GET`, `POST`, `PUT`, `DELETE`).
-- Persistent data storage backed by `data.json`.
-- Full Cross-Origin Resource Sharing (CORS) support.
-- Modular client-side API requests using the Fetch API and ES modules (`js/api.js`).
-- Complete integration of all CRUD operations across the user interface.
+Labs 1 to 4 have no dependencies. Serve the folder and open `data/index.html`:
 
-## Tech Stack
-- Frontend: HTML5, CSS3, Vanilla JavaScript (ES6+, ES Modules)
-- Backend: Python 3 HTTP Server (REST API)
-- Storage: JSON (`data.json`)
-- Version Control: Git
-
-## Getting Started
-
-### Navigating Branches
-Each laboratory work is implemented in its respective Git branch:
 ```bash
-git checkout lab1
-git checkout lab2
-git checkout lab3
-git checkout lab4
-git checkout lab5
-```
-
-### Running the Application
-
-#### Labs 1 to 4 (Frontend only):
-Open `data/index.html` in a web browser or run with Live Server:
-```bash
-# Example with VS Code Live Server or python http server
+cd lab1
 python3 -m http.server 5500
 ```
 
-#### Lab 5 (Full-Stack with REST API):
-1. Start the backend server:
-   ```bash
-   python3 server.py
-   ```
-   The API will be available at `http://127.0.0.1:3000/api/helicopters`.
+Then go to `http://localhost:5500/data/index.html`.
 
-2. Open `data/index.html` using a local web server (e.g., Live Server on port 5500).
+Lab 5 needs the API server on port 3000. The pages are served separately, the same way as in labs 1 to 4:
+
+```bash
+cd lab5
+npm install
+npm start
+```
+
+Labs 6 to 8 are React apps on port 3000:
+
+```bash
+cd lab8
+npm install --legacy-peer-deps
+npm start
+```
+
+Labs 9 and 10 start the API (port 5001) and the React app (port 3000) with one command:
+
+```bash
+cd lab10
+npm install --legacy-peer-deps
+npm run dev
+```
+
+Lab 10 also has unit tests for the cart: `CI=true npm test`.
+
+## History
+
+Each lab was developed in its own branch (`lab1` to `lab10`) and then imported here with its commits. To see the original history of a lab, run `git log lab10`.
